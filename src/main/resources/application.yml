@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: auth-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: nEw_pass12
+
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: 8080
+
+app:
+  jwt:
+    secret: "ChangeThisToAVeryLongSecretKeyAtLeast256BitsForHS256Algorithm!!"
+    access-token-expiration-ms: 900000
+    refresh-token-expiration-ms: 604800000
+  # Seed 1 tài khoản ADMIN khi chạy app (nếu chưa có email này). Mật khẩu chỉ dùng để hash bcrypt một lần.
+  admin:
+    enabled: true
+    email: admin@localhost
+    password: "ChangeMeOnFirstRun!"
+    first-name: Admin
+    last-name: User
+    username: admin
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+logging:
+  level:
+    org.springframework.security: INFO
